@@ -11,9 +11,9 @@ The report structure and grammar were checked by an AI writing assistant after I
 
 ## 2. Git Repository
 
-- **Repository:** [INSERT YOUR GITHUB LINK HERE]
+- **Repository:** (https://github.com/Dosymzhan-it/assignment-1/tree/assignment-1)
 - **Branch:** `assignment-1`
-- **Last commit hash:** [INSERT FULL COMMIT HASH HERE — run `git log --oneline -1` and copy the full hash]
+- **Last commit hash:** b1b8350bfd3ea2396790a69c1abb459624f8e774237279ea1d8b90ac9ebe60d4
 - **Commit list:**
 
 
