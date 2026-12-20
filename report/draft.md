@@ -125,12 +125,14 @@ The report structure and grammar were checked by an AI writing assistant after I
             e = (d + temp1) & MASK_32
             d, c, b = c, b, a
             a = (temp1 + temp2) & MASK_32
+            ```
 Written by: Me (100%)
 Use of tools: No AI code. I read the FIPS 180-4 standard and typed every round myself.
 This loop executes the 64 SHA-256 compression rounds for each 512-bit message block, mixing the working state (a–h_state) with the round constant K_ROUND[i] and message schedule word w[i]. On each iteration, it computes bitwise rotations (rotr), selection (ch), and majority (maj) functions, then uses temp1 and temp2 to shift and update the state registers modulo $2^{32}$ (& MASK_32). It is the core part of the algorithm because it produces the avalanche effect, where a tiny edit inside a block radically alters the resulting digest. In your blockchain, this is what ties transaction records to the Merkle root, Proof-of-Work check, and tamper detection during Verify.
 
 ### Task 2: Merkle tree
 File: src/merkle.py, lines [X–Y]
+```python
     while len(level) > 1:
         next_level = []
         for i in range(0, len(level), 2):
@@ -142,12 +144,14 @@ File: src/merkle.py, lines [X–Y]
             combined = left + right
             next_level.append(sha256(combined))
         level = next_level
+        ```
 Written by: Me (with AI explanation of odd-leaf handling, no code)
 Use of tools: Asked ChatGPT to explain how Bitcoin handles odd number of leaves. Received explanation, wrote code myself.
 Explanation: This loop builds the Merkle tree bottom-up by pairing adjacent hashes, hashing their concatenation with your SHA-256 function, and repeating until a single root remains. When a level has an odd number of nodes, it duplicates the last hash (right = level[i]) so pairing can proceed without dropping a record. This is the core part of merkle.py because it turns a list of transactions into one compact commitment (merkle_root) that makes tampering detectable. The same pairing logic is mirrored in merkle_proof and verify_proof to check individual records without re-downloading the full block.
 
-ask 3: Blocks and shared file
+Task 3: Blocks and shared file
 File: src/block.py, lines [X–Y]
+```python
         def header_string(self):
         """String representation of the header for hashing."""
         return (
@@ -162,12 +166,14 @@ File: src/block.py, lines [X–Y]
     def block_hash(self):
         """Hash of the block header."""
         return sha256(self.header_string())
+        ```
 Written by: Me
 Use of tools: Not used
 Explanation: header_string serializes the block header fields (number, timestamp, previous_hash, merkle_root, miner, and nonce) into a pipe-delimited string, and block_hash hashes that string with your SHA-256 implementation. This is the core part of Block because it binds the Merkle root, previous block link, and Proof-of-Work nonce into one digest. Notice one subtle detail when restoring from JSON: from_dict overwrites timestamp after calling __init__, so merkle_root is recomputed cleanly from records, while hash is not stored separately on the object and is always derived from the header.
 
 Task 4: Mining (Proof of Work)
 File: src/mining.py, lines [X–Y]
+```python
 
     all_records = [f"reward -> {miner_name}: 50"] + list(waiting_records)
     root = merkle_root(all_records)
@@ -187,13 +193,14 @@ File: src/mining.py, lines [X–Y]
         if block_hash.startswith("00"):
             break
         nonce += 1
+        ```
 Written by: Me
 Use of tools: Asked what a nonce is. Got explanation. Wrote the loop myself.
 Explanation: mine_block_correct prepends the miner's 50 reward record to the waiting transactions, computes their merkle_root, and then iterates nonce in a while loop until the serialized header hashes with your SHA-256 function to a "00" prefix. This loop is the core of Proof-of-Work because it forces computational effort to find a valid header digest, matching the exact field order expected by Block.header_string(). It also explains what you saw in Screenshot 5: editing a record changes the Merkle root and invalidates the "00" prefix check during verification.
 
 Task 5: Verification
 File: src/verification.py, lines [X–Y]
-
+```python
         # Check 2: previous hash link
         if i > 0:
             expected_prev = blocks[i - 1].block_hash()
@@ -208,7 +215,7 @@ File: src/verification.py, lines [X–Y]
         # Check 5: proof of work (except genesis)
         if i > 0 and not recalculated_hash.startswith("00"):
             return False, f"Block {i}: hash does not start with 00"
-
+```
 Written by: Me
 Use of tools: Not used
 
@@ -216,6 +223,7 @@ Explanation: These checks enforce chain continuity, data integrity, and Proof-of
 
 Task 6: Console client
 File: src/client.py, lines [X–Y]
+```python
     while True:
         # Reload before every command
         blocks, waiting = bc_file.load()
@@ -225,6 +233,7 @@ File: src/client.py, lines [X–Y]
 
         if choice == "1":
             cmd_add_record(bc_file, blocks, waiting)
+            ```
 Written by: Me
 Use of tools: Not used
 Explanation: The main loop in client.py reloads blocks and waiting from chain.json before every menu action, then dispatches commands for adding records, mining, verification, inspecting blocks, and checking Merkle proofs. Reloading on every iteration is the key design choice here because it lets two terminal clients share the same file without keeping stale in-memory state. In cmd_mine, clearing waiting and saving the updated chain persists the newly mined block and reward transaction immediately.
