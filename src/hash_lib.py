@@ -139,7 +139,7 @@ if __name__ == "__main__":
         print(label)
     print("Expected result")
     for value, _ in inputs:
-        print(sha256(value))MASK_32 = 0xFFFFFFFF
+        MASK_32 = 0xFFFFFFFF
 
 H_INIT = [
     0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A,
@@ -280,7 +280,7 @@ if __name__ == "__main__":
         print(label)
     print("Expected result")
     for value, _ in inputs:
-        print(sha256(value))MASK_32 = 0xFFFFFFFF
+        MASK_32 = 0xFFFFFFFF
 
 H_INIT = [
     0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A,
