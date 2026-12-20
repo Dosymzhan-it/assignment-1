@@ -3,7 +3,7 @@
 ## 1. Statement of Contribution (First Page)
 
 **I wrote the SHA-256 hash function (Task 1) entirely by myself, without any AI assistance.**
-All other tasks (Merkle tree, blocks, mining, verification, console client) were written by me with occasional explanations from AI tools (ChatGPT/Claude), but all code lines were typed and understood by me. No AI tool wrote more than the allowed percentage of lines in any task.
+All other tasks (Merkle tree, blocks, mining, verification, console client) were written by me with occasional explanations from AI tools Gemini, but all code lines were typed and understood by me. No AI tool wrote more than the allowed percentage of lines in any task.
 
 The report structure and grammar were checked by an AI writing assistant after I wrote the first draft.
 
