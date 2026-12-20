@@ -31,3 +31,21 @@ This code is simplified and has **not been audited**. Never use it for real data
 ├── PROMPTS.md            # Log of AI prompts used
 └── README.md             # This file
 ```
+## How to Run
+
+1. **Implement SHA-256** in `src/hash_lib.py` (Task 1). This is the only part that must be written entirely by you.
+
+2. **Run tests:**
+   ```bash
+   python -m pytest tests/ -v 
+   ```
+   python -m src.client Miner1
+
+   python -m src.client Miner1 mychain.json
+
+   # Window 1
+python -m src.client Miner1 chain.json
+
+# Window 2
+python -m src.client Miner2 chain.json
+
