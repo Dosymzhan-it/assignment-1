@@ -36,7 +36,8 @@ The report structure and grammar were checked by an AI writing assistant after I
 
 ### Screenshot 1: Two clients open at the same time with the same file
 
-> **[PLACE SCREENSHOT HERE]**
+> <img width="1543" height="836" alt="image" src="https://github.com/user-attachments/assets/edca1893-172b-42f1-adca-c128db6e1900" />
+
 > 
 > Show two terminal windows side by side, both running `python -m src.client` with the same `chain.json` file.
 
@@ -44,7 +45,8 @@ The report structure and grammar were checked by an AI writing assistant after I
 
 ### Screenshot 2: Three records between three people + the block containing them
 
-> **[PLACE SCREENSHOT HERE]**
+> <img width="641" height="243" alt="image" src="https://github.com/user-attachments/assets/4904e00c-6a00-41a0-a73b-204197f94812" />
+
 >
 > Show adding records like:
 > - `Alice -> Bob: 30`
@@ -57,7 +59,10 @@ The report structure and grammar were checked by an AI writing assistant after I
 
 ### Screenshot 3: At least 3 mined blocks with Merkle roots, nonces, hashes
 
-> **[PLACE SCREENSHOT HERE]**
+> <img width="807" height="702" alt="image" src="https://github.com/user-attachments/assets/9d9519f9-835b-42fa-8088-2d886082dd59" />
+> <img width="861" height="677" alt="image" src="https://github.com/user-attachments/assets/923d553d-4a2c-4fbb-a3f5-b065c27c2765" />
+
+
 >
 > Use option 5 (Show blocks) to display at least 3 blocks with:
 > - Block number
@@ -69,7 +74,8 @@ The report structure and grammar were checked by an AI writing assistant after I
 
 ### Screenshot 4: One successful verification
 
-> **[PLACE SCREENSHOT HERE]**
+> <img width="428" height="260" alt="image" src="https://github.com/user-attachments/assets/dc54898e-ddd6-4ab1-a997-397303223656" />
+
 >
 > Show option 4 (Verify) printing: `Blockchain is valid`
 
@@ -77,7 +83,8 @@ The report structure and grammar were checked by an AI writing assistant after I
 
 ### Screenshot 5: One verification that finds a changed block
 
-> **[PLACE SCREENSHOT HERE]**
+> <img width="432" height="93" alt="image" src="https://github.com/user-attachments/assets/68127dd2-0531-4dd5-8a4f-837724da4189" />
+
 >
 > 1. Open `chain.json` in a text editor
 > 2. Change one record in an old block (e.g. change "Alice -> Bob: 30" to "Alice -> Bob: 999")
