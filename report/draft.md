@@ -233,7 +233,7 @@ File: src/client.py, lines [X–Y]
 
         if choice == "1":
             cmd_add_record(bc_file, blocks, waiting)
-            ```
+```
 Written by: Me
 Use of tools: Not used
 Explanation: The main loop in client.py reloads blocks and waiting from chain.json before every menu action, then dispatches commands for adding records, mining, verification, inspecting blocks, and checking Merkle proofs. Reloading on every iteration is the key design choice here because it lets two terminal clients share the same file without keeping stale in-memory state. In cmd_mine, clearing waiting and saving the updated chain persists the newly mined block and reward transaction immediately.
